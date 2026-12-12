@@ -1,12 +1,12 @@
-import 'package:dating_app/features/live_calls/domain/call_profile.dart';
+import 'package:dating_app/features/calls/domain/call_profile.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Placeholder artwork for call profiles until real photos arrive.
 ///
 /// Each profile gets a stable gradient derived from its id, so the same person
-/// keeps the same look in the grid and on the detail screen. The oversized
-/// initial scales with the available width, which keeps it proportionate from
-/// a small grid tile up to a full-bleed hero.
+/// keeps the same look in the grid, in the bubbles, and on the detail screen.
+/// The oversized initial scales with the available width, which keeps it
+/// proportionate from a small bubble up to a full-bleed hero.
 class CallProfileArtwork extends StatelessWidget {
   const CallProfileArtwork({super.key, required this.profile});
 

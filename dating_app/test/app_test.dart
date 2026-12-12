@@ -47,7 +47,7 @@ void main() {
       matching: find.byIcon(icon),
     );
 
-    await tester.tap(navIcon(Icons.videocam_outlined));
+    await tester.tap(navIcon(Icons.call_outlined));
     await tester.pumpAndSettle();
     expect(find.text('Online now'), findsOneWidget);
 

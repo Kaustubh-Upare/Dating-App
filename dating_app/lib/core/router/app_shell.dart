@@ -65,9 +65,9 @@ class _AppShellState extends State<AppShell>
               label: 'Discover',
             ),
             NavigationDestination(
-              icon: Icon(Icons.videocam_outlined),
-              selectedIcon: Icon(Icons.videocam),
-              label: 'Live',
+              icon: Icon(Icons.call_outlined),
+              selectedIcon: Icon(Icons.call),
+              label: 'Calls',
             ),
             NavigationDestination(
               icon: Icon(Icons.favorite_outline),

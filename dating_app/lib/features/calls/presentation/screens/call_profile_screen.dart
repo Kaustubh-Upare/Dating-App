@@ -5,17 +5,24 @@ import 'package:dating_app/core/theme/app_spacing.dart';
 import 'package:dating_app/core/widgets/app_button.dart';
 import 'package:dating_app/core/widgets/app_state_views.dart';
 import 'package:dating_app/core/widgets/pressable_scale.dart';
-import 'package:dating_app/features/live_calls/data/sample_call_profiles.dart';
-import 'package:dating_app/features/live_calls/domain/call_profile.dart';
-import 'package:dating_app/features/live_calls/presentation/widgets/call_profile_artwork.dart';
+import 'package:dating_app/features/calls/data/sample_call_profiles.dart';
+import 'package:dating_app/features/calls/domain/call_mode.dart';
+import 'package:dating_app/features/calls/domain/call_profile.dart';
+import 'package:dating_app/features/calls/presentation/widgets/call_profile_artwork.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Full profile for a person in the Live section, with the call action.
+/// Full profile for a person in the Calls section, with the call action for
+/// whichever mode the visitor arrived from.
 class CallProfileScreen extends StatelessWidget {
-  const CallProfileScreen({super.key, required this.profileId});
+  const CallProfileScreen({
+    super.key,
+    required this.profileId,
+    this.mode = CallMode.video,
+  });
 
   final String profileId;
+  final CallMode mode;
 
   @override
   Widget build(BuildContext context) {
@@ -32,14 +39,15 @@ class CallProfileScreen extends StatelessWidget {
       );
     }
 
-    return _CallProfileView(profile: profile);
+    return _CallProfileView(profile: profile, mode: mode);
   }
 }
 
 class _CallProfileView extends StatelessWidget {
-  const _CallProfileView({required this.profile});
+  const _CallProfileView({required this.profile, required this.mode});
 
   final CallProfile profile;
+  final CallMode mode;
 
   @override
   Widget build(BuildContext context) {
@@ -81,7 +89,7 @@ class _CallProfileView extends StatelessWidget {
           ),
         ],
       ),
-      bottomNavigationBar: _CallBar(profile: profile),
+      bottomNavigationBar: _CallBar(profile: profile, mode: mode),
     );
   }
 }
@@ -208,7 +216,7 @@ class _Hero extends StatelessWidget {
                     if (context.canPop()) {
                       context.pop();
                     } else {
-                      context.go('/live');
+                      context.go('/calls');
                     }
                   },
                 ),
@@ -479,7 +487,7 @@ class _SampleNote extends StatelessWidget {
         const SizedBox(width: AppSpacing.sm),
         Expanded(
           child: Text(
-            'Sample profile. Video calling and billing arrive in a later phase.',
+            'Sample profile. Calls and billing arrive in a later phase.',
             style: theme.textTheme.bodySmall?.copyWith(
               color: theme.colorScheme.onSurfaceVariant,
             ),
@@ -491,14 +499,16 @@ class _SampleNote extends StatelessWidget {
 }
 
 class _CallBar extends StatelessWidget {
-  const _CallBar({required this.profile});
+  const _CallBar({required this.profile, required this.mode});
 
   final CallProfile profile;
+  final CallMode mode;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
+    final isAudio = mode == CallMode.audio;
 
     return DecoratedBox(
       decoration: BoxDecoration(
@@ -537,9 +547,12 @@ class _CallBar extends StatelessWidget {
               const SizedBox(width: AppSpacing.md),
               Expanded(
                 child: AppButton(
-                  label: 'Video call',
-                  icon: Icons.videocam_rounded,
-                  onPressed: () => showSampleNotice(context, 'Video calling'),
+                  label: mode.actionLabel,
+                  icon: isAudio ? Icons.call_rounded : Icons.videocam_rounded,
+                  onPressed: () => showSampleNotice(
+                    context,
+                    isAudio ? 'Audio calling' : 'Video calling',
+                  ),
                 ),
               ),
             ],

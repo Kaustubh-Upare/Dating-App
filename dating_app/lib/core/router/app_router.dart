@@ -5,9 +5,10 @@ import 'package:dating_app/features/auth/presentation/screens/forgot_password_sc
 import 'package:dating_app/features/auth/presentation/screens/login_screen.dart';
 import 'package:dating_app/features/auth/presentation/screens/signup_screen.dart';
 import 'package:dating_app/features/chat/presentation/screens/chat_screen.dart';
+import 'package:dating_app/features/calls/domain/call_mode.dart';
+import 'package:dating_app/features/calls/presentation/screens/call_profile_screen.dart';
+import 'package:dating_app/features/calls/presentation/screens/calls_screen.dart';
 import 'package:dating_app/features/discovery/presentation/screens/discovery_screen.dart';
-import 'package:dating_app/features/live_calls/presentation/screens/call_profile_screen.dart';
-import 'package:dating_app/features/live_calls/presentation/screens/live_calls_screen.dart';
 import 'package:dating_app/features/matches/presentation/screens/matches_screen.dart';
 import 'package:dating_app/features/onboarding/presentation/age_gate_controller.dart';
 import 'package:dating_app/features/onboarding/presentation/age_gate_screen.dart';
@@ -83,8 +84,8 @@ final routerProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(
             routes: [
               GoRoute(
-                path: '/live',
-                builder: (context, state) => const LiveCallsScreen(),
+                path: '/calls',
+                builder: (context, state) => const CallsScreen(),
                 routes: [
                   // Pushed above the shell so the detail page gets the full
                   // screen and the call bar is not crowded by the tab bar.
@@ -93,6 +94,9 @@ final routerProvider = Provider<GoRouter>((ref) {
                     parentNavigatorKey: rootNavigatorKey,
                     builder: (context, state) => CallProfileScreen(
                       profileId: state.pathParameters['id']!,
+                      mode: state.uri.queryParameters['mode'] == 'audio'
+                          ? CallMode.audio
+                          : CallMode.video,
                     ),
                   ),
                 ],

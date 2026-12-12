@@ -1,9 +1,9 @@
-import 'package:dating_app/features/live_calls/domain/call_profile.dart';
+import 'package:dating_app/features/calls/domain/call_profile.dart';
 
-/// TEMPORARY sample people for the Live section.
+/// TEMPORARY sample people for the Calls section.
 ///
 /// Nothing here talks to a backend and no call or payment is ever started. The
-/// screen shows a "Sample data" badge and the call button only displays a
+/// screen shows a "Sample data" badge and every call action only displays a
 /// notice, so mock content cannot be mistaken for a working feature.
 const sampleCallProfiles = <CallProfile>[
   CallProfile(
@@ -11,7 +11,7 @@ const sampleCallProfiles = <CallProfile>[
     name: 'Ananya',
     age: 27,
     city: 'Bengaluru',
-    distanceLabel: '2 km away',
+    distanceKm: 2,
     bio:
         'Weekend hiker, filter-coffee enthusiast, and always planning the '
         'next trip. Tell me the last place that surprised you.',
@@ -20,13 +20,14 @@ const sampleCallProfiles = <CallProfile>[
     occupation: 'Product designer',
     ratePerMinute: 15,
     isOnline: true,
+    isFeatured: true,
   ),
   CallProfile(
     id: 'meera',
     name: 'Meera',
     age: 25,
     city: 'Bengaluru',
-    distanceLabel: '4 km away',
+    distanceKm: 4,
     bio:
         'Bookshop browser and amateur baker. Ask me about my sourdough and '
         'I will talk for an hour.',
@@ -41,7 +42,7 @@ const sampleCallProfiles = <CallProfile>[
     name: 'Kabir',
     age: 31,
     city: 'Bengaluru',
-    distanceLabel: '7 km away',
+    distanceKm: 7,
     bio:
         'Runs at sunrise, cooks at night. Looking for someone to split a '
         'plate with and argue about the best chai in town.',
@@ -55,7 +56,7 @@ const sampleCallProfiles = <CallProfile>[
     name: 'Rohan',
     age: 29,
     city: 'Bengaluru',
-    distanceLabel: '11 km away',
+    distanceKm: 11,
     bio:
         'Music producer with a soft spot for old records. I will happily '
         'send you a playlist before we even say hello.',
@@ -64,13 +65,14 @@ const sampleCallProfiles = <CallProfile>[
     occupation: 'Music producer',
     ratePerMinute: 25,
     isOnline: true,
+    isFeatured: true,
   ),
   CallProfile(
     id: 'isha',
     name: 'Isha',
     age: 24,
     city: 'Bengaluru',
-    distanceLabel: '5 km away',
+    distanceKm: 5,
     bio:
         'Architecture student who sketches cafés instead of studying in '
         'them. Currently obsessed with indie films.',
@@ -85,7 +87,7 @@ const sampleCallProfiles = <CallProfile>[
     name: 'Aditya',
     age: 30,
     city: 'Bengaluru',
-    distanceLabel: '3 km away',
+    distanceKm: 3,
     bio:
         'Chef by trade, cyclist by weekend. I know every good street-food '
         'corner within ten kilometres.',
@@ -99,7 +101,7 @@ const sampleCallProfiles = <CallProfile>[
     name: 'Sana',
     age: 26,
     city: 'Bengaluru',
-    distanceLabel: '9 km away',
+    distanceKm: 9,
     bio:
         'UX researcher who asks too many questions, in the best way. Yoga '
         'in the morning, podcasts on every commute.',
@@ -114,7 +116,7 @@ const sampleCallProfiles = <CallProfile>[
     name: 'Dev',
     age: 28,
     city: 'Bengaluru',
-    distanceLabel: '6 km away',
+    distanceKm: 6,
     bio:
         'Data analyst who reads sci-fi on the bus and plays chess on '
         'weeknights. Bad at small talk, good at big talk.',
@@ -128,7 +130,7 @@ const sampleCallProfiles = <CallProfile>[
     name: 'Nisha',
     age: 23,
     city: 'Bengaluru',
-    distanceLabel: '4 km away',
+    distanceKm: 4,
     bio:
         'Illustrator drawing strangers on the metro. My camera roll is '
         'ninety percent clouds.',
@@ -137,13 +139,14 @@ const sampleCallProfiles = <CallProfile>[
     occupation: 'Illustrator',
     ratePerMinute: 10,
     isOnline: true,
+    isFeatured: true,
   ),
   CallProfile(
     id: 'arjun',
     name: 'Arjun',
     age: 32,
     city: 'Bengaluru',
-    distanceLabel: '13 km away',
+    distanceKm: 13,
     bio:
         'Building a company and trying to stay human while doing it. Tennis '
         'on Sundays, wine on Fridays.',
@@ -157,7 +160,7 @@ const sampleCallProfiles = <CallProfile>[
     name: 'Tara',
     age: 26,
     city: 'Bengaluru',
-    distanceLabel: '8 km away',
+    distanceKm: 8,
     bio:
         'Dancer and part-time food critic. I will make you try the thing on '
         'the menu you always skip.',
@@ -166,13 +169,14 @@ const sampleCallProfiles = <CallProfile>[
     occupation: 'Dancer',
     ratePerMinute: 19,
     isOnline: true,
+    isFeatured: true,
   ),
   CallProfile(
     id: 'vikram',
     name: 'Vikram',
     age: 34,
     city: 'Bengaluru',
-    distanceLabel: '10 km away',
+    distanceKm: 10,
     bio:
         'Photographer who spends too long waiting for the light. Trekking '
         'on long weekends, filter coffee every morning.',
@@ -180,6 +184,153 @@ const sampleCallProfiles = <CallProfile>[
     languages: ['English', 'Hindi', 'Kannada'],
     occupation: 'Photographer',
     ratePerMinute: 24,
+  ),
+  CallProfile(
+    id: 'aisha',
+    name: 'Aisha',
+    age: 28,
+    city: 'Bengaluru',
+    distanceKm: 3,
+    bio:
+        'Architect who notices the door handles in every building. Ask me '
+        'about my favourite staircase in the city.',
+    interests: ['Architecture', 'Ceramics', 'Walking'],
+    languages: ['English', 'Hindi'],
+    occupation: 'Architect',
+    ratePerMinute: 17,
+    isOnline: true,
+  ),
+  CallProfile(
+    id: 'nikhil',
+    name: 'Nikhil',
+    age: 27,
+    city: 'Bengaluru',
+    distanceKm: 2,
+    bio:
+        'Game designer who explains rules badly and wins anyway. Board games '
+        'on Fridays, badminton on Sundays.',
+    interests: ['Board games', 'Badminton', 'Anime'],
+    languages: ['English', 'Hindi', 'Tamil'],
+    occupation: 'Game designer',
+    ratePerMinute: 13,
+  ),
+  CallProfile(
+    id: 'pooja',
+    name: 'Pooja',
+    age: 29,
+    city: 'Bengaluru',
+    distanceKm: 7,
+    bio:
+        'Doctor by day, terrible singer by night. I will absolutely ask you '
+        'what you ate today.',
+    interests: ['Cooking', 'Singing', 'Badminton'],
+    languages: ['English', 'Hindi', 'Marathi'],
+    occupation: 'Doctor',
+    ratePerMinute: 26,
+    isOnline: true,
+    isFeatured: true,
+  ),
+  CallProfile(
+    id: 'sameer',
+    name: 'Sameer',
+    age: 33,
+    city: 'Bengaluru',
+    distanceKm: 12,
+    bio:
+        'Lawyer who argues for a living and listens for fun. I make a mean '
+        'omelette at midnight.',
+    interests: ['Reading', 'Cooking', 'Theatre'],
+    languages: ['English', 'Hindi', 'Urdu'],
+    occupation: 'Lawyer',
+    ratePerMinute: 28,
+  ),
+  CallProfile(
+    id: 'riya',
+    name: 'Riya',
+    age: 24,
+    city: 'Bengaluru',
+    distanceKm: 14,
+    bio:
+        'Content creator who spends more time editing than filming. My dog '
+        'steals every video I make.',
+    interests: ['Filmmaking', 'Dogs', 'Thrifting'],
+    languages: ['English', 'Hindi'],
+    occupation: 'Content creator',
+    ratePerMinute: 11,
+    isOnline: true,
+  ),
+  CallProfile(
+    id: 'karan',
+    name: 'Karan',
+    age: 30,
+    city: 'Bengaluru',
+    distanceKm: 9,
+    bio:
+        'Chef who cooks for strangers on weekends. Tell me the one dish you '
+        'could eat forever.',
+    interests: ['Cooking', 'Football', 'Travel'],
+    languages: ['English', 'Hindi', 'Punjabi'],
+    occupation: 'Chef',
+    ratePerMinute: 21,
+  ),
+  CallProfile(
+    id: 'divya',
+    name: 'Divya',
+    age: 25,
+    city: 'Bengaluru',
+    distanceKm: 8,
+    bio:
+        'Data scientist who secretly loves spreadsheets and openly loves '
+        'cats. Bad at small talk, excellent at playlists.',
+    interests: ['Cats', 'Music', 'Puzzles'],
+    languages: ['English', 'Hindi', 'Kannada'],
+    occupation: 'Data scientist',
+    ratePerMinute: 15,
+    isOnline: true,
+  ),
+  CallProfile(
+    id: 'farhan',
+    name: 'Farhan',
+    age: 31,
+    city: 'Bengaluru',
+    distanceKm: 6,
+    bio:
+        'Filmmaker who quotes movies badly. I know a café with no signal '
+        'and the best filter coffee in town.',
+    interests: ['Cinema', 'Coffee', 'Cycling'],
+    languages: ['English', 'Hindi'],
+    occupation: 'Filmmaker',
+    ratePerMinute: 23,
+  ),
+  CallProfile(
+    id: 'anjali',
+    name: 'Anjali',
+    age: 27,
+    city: 'Bengaluru',
+    distanceKm: 5,
+    bio:
+        'Teacher who reads three books at once. I will beat you at trivia '
+        'and then help you study.',
+    interests: ['Books', 'Trivia', 'Gardening'],
+    languages: ['English', 'Hindi', 'Kannada'],
+    occupation: 'Teacher',
+    ratePerMinute: 9,
+    isOnline: true,
+  ),
+  CallProfile(
+    id: 'manish',
+    name: 'Manish',
+    age: 35,
+    city: 'Bengaluru',
+    distanceKm: 4,
+    bio:
+        'Entrepreneur who has strong opinions about dosa. Weekends are for '
+        'long drives and longer conversations.',
+    interests: ['Startups', 'Drives', 'Food'],
+    languages: ['English', 'Hindi', 'Kannada'],
+    occupation: 'Entrepreneur',
+    ratePerMinute: 32,
+    isFeatured: true,
   ),
 ];
 

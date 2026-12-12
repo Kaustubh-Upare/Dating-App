@@ -1,12 +1,12 @@
 import 'package:dating_app/core/theme/app_colors.dart';
 import 'package:dating_app/core/theme/app_radius.dart';
 import 'package:dating_app/core/widgets/pressable_scale.dart';
-import 'package:dating_app/features/live_calls/domain/call_profile.dart';
-import 'package:dating_app/features/live_calls/presentation/widgets/call_profile_artwork.dart';
+import 'package:dating_app/features/calls/domain/call_profile.dart';
+import 'package:dating_app/features/calls/presentation/widgets/call_profile_artwork.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// A single tile in the Live grid: a square portrait with the price and online
-/// state on the image, and the name, age and occupation underneath.
+/// A single tile in the video grid: a square portrait with the price and
+/// online state on the image, and the name, age and occupation underneath.
 class CallProfileCard extends StatelessWidget {
   const CallProfileCard({
     super.key,
