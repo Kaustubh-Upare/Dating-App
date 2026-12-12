@@ -225,7 +225,11 @@ class _ButtonContent extends StatelessWidget {
         else if (icon != null)
           Icon(icon, size: 20),
         if (isLoading || icon != null) const SizedBox(width: AppSpacing.sm),
-        Text(label),
+        // Flexible so a long label (or a large text scale) ellipsizes instead
+        // of overflowing a narrow button.
+        Flexible(
+          child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
+        ),
       ],
     );
   }
